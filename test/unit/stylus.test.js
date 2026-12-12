@@ -280,6 +280,9 @@ describe('source/css (sticky navbar)', function() {
             assert.match(css, /\.navbar-main\[data-sticky="all"\] ~ \* \[id\] \{\s*scroll-margin-top: calc\(var\(--navbar-height\) \+ 1em\) !important;/);
             // Not a scroll padding of the page, which would scroll the page to the focused elements of the navbar.
             assert.doesNotMatch(css, /scroll-padding/);
+            // Sticky sidebars taller than the viewport scroll on screen without chaining to the page.
+            assert.match(css, /@media screen and \(min-width: 769px\) \{\s*\.column-left\.is-sticky,\s*\.column-right\.is-sticky,\s*\.column-left:not\(\.is-sticky\) > \.column-right-shadow\.is-sticky \{\s*max-height: calc\(100vh - 1\.5rem\);\s*max-height: calc\(100dvh - 1\.5rem\);\s*overflow-y: auto;\s*overscroll-behavior: contain;/);
+            assert.match(css, /\.navbar-main\[data-sticky="all"\] ~ \.section \.column-left\.is-sticky,[\s\S]*?max-height: calc\(100dvh - var\(--navbar-height\) - 1\.5rem\);/);
         });
     });
 });

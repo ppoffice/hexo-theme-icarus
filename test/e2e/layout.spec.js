@@ -158,6 +158,24 @@ test.describe('table of contents in a scrollable container', () => {
         expect((await activeEntry(page, '#toc .menu')).visible).toBe(true);
         expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
     });
+
+    test('scrolls a sticky sidebar column independently and follows the active entry', async ({ page, visit }) => {
+        await page.setViewportSize({ width: 1440, height: 600 });
+        await visit(POST);
+        await page.locator('.column-left').evaluate(el => el.classList.add('is-sticky'));
+
+        // Wheel scrolling over the sticky sidebar scrolls the sidebar itself without scrolling the page.
+        const box = await page.locator('.column-left').boundingBox();
+        await page.mouse.move(box.x + (box.width / 2), box.y + 200);
+        await page.mouse.wheel(0, 300);
+        await expect.poll(() => page.locator('.column-left').evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+
+        // Reading down the post keeps the active entry visible inside the sticky column.
+        const scrollY = await readSection(page, 'Section-18');
+        await expect.poll(async () => (await activeEntry(page, '.column-left')).visible).toBe(true);
+        expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+    });
 });
 
 test.describe('back to top button', () => {

@@ -209,14 +209,16 @@
         $('#toc-mask').remove();
     }
 
-    // The scrollable box, between a toc entry and the toc itself, that clips the entry: the mobile
-    // overlay, or a widget given a max-height. Without one there is nothing to scroll.
+    // The scrollable box, from a toc entry up to its sticky column (or the toc itself), that clips
+    // the entry: the mobile overlay, a widget given a max-height, or a sticky column taller than the
+    // window. Without one there is nothing to scroll.
     function getTocScroller(entry, toc) {
+        const root = toc.closest('.column.is-sticky, .column-right-shadow.is-sticky') || toc;
         for (let el = entry.parentElement; el; el = el.parentElement) {
             if (/^(auto|scroll|overlay)$/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight) {
                 return el;
             }
-            if (el === toc) {
+            if (el === root) {
                 return null;
             }
         }

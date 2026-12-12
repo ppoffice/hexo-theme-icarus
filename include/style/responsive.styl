@@ -27,6 +27,13 @@
             top: .75rem
             align-self: flex-start
 
+@media screen and (min-width: $tablet)
+    .column-left.is-sticky, .column-right.is-sticky, .column-left:not(.is-sticky) > .column-right-shadow.is-sticky
+        max-height: calc(100vh - 1.5rem)
+        max-height: calc(100dvh - 1.5rem)
+        overflow-y: auto
+        overscroll-behavior: contain
+
 +mobile()
     .section
         padding: 1.5rem 1rem

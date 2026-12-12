@@ -335,6 +335,12 @@ navbar-sticky('"all"')
             &.is-sticky
                 top: calc(var(--navbar-height) + .75rem)
 
+@media screen and (min-width: $tablet)
+    .navbar-main[data-sticky="all"] ~ .section
+        .column-left.is-sticky, .column-right.is-sticky, .column-left:not(.is-sticky) > .column-right-shadow.is-sticky
+            max-height: calc(100vh - var(--navbar-height) - 1.5rem)
+            max-height: calc(100dvh - var(--navbar-height) - 1.5rem)
+
 .navbar-logo
     img
         max-height: $logo-height
